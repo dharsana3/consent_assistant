@@ -10,6 +10,7 @@ import com.aiassistant.consentassistant.entity.DocumentVersion;
 
 public interface DocumentVersionRepository extends JpaRepository<DocumentVersion, Long>{
 	List<DocumentVersion> findByDocument_DocumentIdOrderByVersionNumberDesc(Long documentId);
+	Optional<DocumentVersion>findFirstByDocument_DocumentIdOrderByVersionNumberDesc(Long documentId);
 	Optional<DocumentVersion> findByDocument_DocumentIdAndIsCurrentTrue(Long documentId);
     Optional<DocumentVersion> findByDocument_DocumentIdAndVersionNumber(Long documentId, Integer versionNumber);
     boolean existsByDocument_DocumentIdAndVersionNumber(Long documentId, Integer versionNumber);

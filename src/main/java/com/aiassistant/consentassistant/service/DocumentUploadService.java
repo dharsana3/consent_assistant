@@ -41,12 +41,12 @@ public class DocumentUploadService {
 
     @Transactional
     public DocumentUploadResponse uploadDocument(
-            Long patientId,
+            String email,
             String documentName,
             MultipartFile file) throws IOException {
 
         // 1. Find the patient
-        Patient patient = patientRepository.findById(patientId)
+        Patient patient = patientRepository.findByEmail(email)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Patient not found"));
 
